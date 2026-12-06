@@ -45,11 +45,14 @@
         }
       }
     </script>
+      <!-- Pre-render fallback fades in only if the app has not mounted after 1.5s. -->
+    <style>@keyframes prerender-in{to{opacity:1}}.prerender{opacity:0;animation:prerender-in .3s ease-out 1.5s forwards}</style>
   </head>
 
   <body>
     <div id="root">
-      <noscript>
+      <!-- Pre-render content: React replaces it on mount; fades in only if JS has not run after 1.5s. -->
+      <main class="prerender" style="max-width:44rem;margin:0 auto;padding:4rem 1.5rem;font-family:system-ui,-apple-system,sans-serif;line-height:1.6;color:inherit">
         <h1>Connecting Dots — Coaching &amp; Mentoring</h1>
         <p>Personal, Leadership &amp; Executive Coaching by Ioana Ognibeni. Connect the dots and design your life with clarity.</p>
         <p>
@@ -58,7 +61,7 @@
           Team Leadership, and Time Management.
         </p>
         <p>Get in touch: <a href="mailto:contact@ioana-ognibeni.eu">contact@ioana-ognibeni.eu</a></p>
-      </noscript>
+      </main>
     </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
